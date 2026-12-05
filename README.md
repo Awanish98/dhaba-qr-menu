@@ -52,8 +52,7 @@ dhaba-qr-menu/
 ├── index.html             # Complete single-file web app (UI, cart, games, sheet sync)
 ├── menu-template.csv      # Ready-to-import Google Sheets menu template
 ├── qr-print-sheet.html    # Printable A4 sheet with all Table QR tent cards
-├── qr-codes/              # Generated QR PNGs (takeaway.png, table-1.png ... table-10.png)
-└── jordan-crown-logo.png  # Footer emblem
+└── qr-codes/              # Generated QR PNGs (takeaway.png, table-1.png ... table-10.png)
 ```
 
 ---
@@ -63,7 +62,7 @@ dhaba-qr-menu/
 1. **Clone or fork this repo** and enable **GitHub Pages** (`Settings → Pages → main / root`).
 2. **Set your WhatsApp number** in `index.html`:
    ```js
-   const WHATSAPP_NUMBER = "919415848436";
+   const WHATSAPP_NUMBER = "91XXXXXXXXXX";
    ```
 3. **Connect your Google Sheet (optional)**:
    - Import `menu-template.csv` into Google Sheets (or just list `Dish Name | Price`).
