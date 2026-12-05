@@ -917,7 +917,7 @@
 
     // Optional: Google Sheet link paste karein (Share -> Anyone with link -> Viewer)
     // Sheet mein columns rakhein: category, name, price, veg, desc, available
-    const GOOGLE_SHEET_URL = "";
+    const GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/d/1OLyHQxyQzkjOZkONtQlzLQe6J58aqfzpyXDlVgLahYI/edit?usp=sharing";
 
     const CATEGORIES = [
       { id: "Starters", title: "Starters", sub: "Garma-garam shuruat" },
@@ -1463,9 +1463,12 @@
         for (let i = 1; i < rows.length; i++) {
           const r = rows[i];
           const name = r[idx("name")] || "";
-          const category = r[idx("category")] || "Starters";
-          const price = Number(r[idx("price")]);
-          if (!name || Number.isNaN(price) || price <= 0) continue;
+          const rawCat = (r[idx("category")] || "Starters").trim();
+          const matchedCat = CATEGORIES.find((c) => c.id.toLowerCase() === rawCat.toLowerCase());
+          const category = matchedCat ? matchedCat.id : "Starters";
+          const priceStr = String(r[idx("price")] || "").replace(/[^0-9.]/g, "");
+          const price = Number(priceStr);
+          if (!name || !priceStr || Number.isNaN(price) || price <= 0) continue;
 
           const availRaw = (r[idx("available")] || "yes").toLowerCase();
           if (["no", "false", "0", "n"].includes(availRaw)) continue;
