@@ -52,7 +52,7 @@
 
     .container {
       width: 100%;
-      max-width: 600px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 0 14px;
     }
@@ -335,9 +335,24 @@
     }
 
     .menu-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    @media (min-width: 720px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .cart-sheet {
+        border-radius: 22px;
+        margin-bottom: 24px;
+        border: 1px solid var(--border-strong);
+      }
+      .modal-backdrop {
+        align-items: center;
+      }
     }
 
     /* Item Card */
@@ -798,6 +813,333 @@
       margin-top: 24px;
       padding-bottom: 10px;
     }
+
+    /* Vibe Strip & Mode Switcher */
+    .vibe-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 12px;
+    }
+    .vibe-strip::-webkit-scrollbar { display: none; }
+    .vibe-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 184, 0, 0.14);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--accent-grad);
+      color: #1a0f07;
+      box-shadow: 0 4px 14px rgba(255, 107, 26, 0.35);
+    }
+
+    .mode-badge {
+      background: rgba(255, 107, 26, 0.2);
+      color: var(--accent-yellow);
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .mode-btn.active .mode-badge {
+      background: rgba(26, 15, 7, 0.18);
+      color: #1a0f07;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Games Arcade */
+    .games-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .games-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .games-header h2 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--accent-yellow);
+    }
+
+    .games-header p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .game-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .game-tab {
+      background: var(--card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .game-tab.active {
+      background: var(--accent-grad);
+      color: #1a0f07;
+      border-color: transparent;
+    }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 360px;
+      margin: 0 auto 14px;
+      text-align: center;
+    }
+
+    .score-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 6px;
+    }
+
+    .score-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .score-box strong {
+      font-size: 1.15rem;
+      color: var(--accent-yellow);
+    }
+
+    .game-status {
+      text-align: center;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #ffe7c2;
+      margin-bottom: 12px;
+      min-height: 24px;
+    }
+
+    /* Tic Tac Toe */
+    .ttt-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 300px;
+      margin: 0 auto 16px;
+    }
+
+    .ttt-cell {
+      aspect-ratio: 1;
+      background: var(--card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.12s, background 0.2s;
+    }
+
+    .ttt-cell:active { transform: scale(0.94); }
+    .ttt-cell.win {
+      background: rgba(255, 184, 0, 0.22);
+      border-color: var(--accent-yellow);
+      box-shadow: 0 0 18px rgba(255, 184, 0, 0.35);
+    }
+
+    .game-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-game {
+      background: var(--accent-grad);
+      color: #1a0f07;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-game-sec {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Stone Paper Scissors */
+    .rps-choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 360px;
+      margin: 0 auto 16px;
+    }
+
+    .rps-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px 8px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      transition: transform 0.12s, border-color 0.2s;
+    }
+
+    .rps-btn span { font-size: 2rem; }
+    .rps-btn:hover { border-color: var(--accent-yellow); }
+    .rps-btn:active { transform: scale(0.95); }
+
+    .rps-reveal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      max-width: 360px;
+      margin: 0 auto 14px;
+      text-align: center;
+    }
+
+    /* Spinner Wheel */
+    .wheel-wrap {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      margin: 10px auto 18px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 22px solid #fff8f0;
+      z-index: 5;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+    }
+
+    .wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 5px solid #ffb800;
+      box-shadow: 0 0 28px rgba(255, 107, 26, 0.35);
+      background: conic-gradient(
+        #ff6b1a 0deg 45deg,
+        #2a2018 45deg 90deg,
+        #f59e0b 90deg 135deg,
+        #3b2a1e 135deg 180deg,
+        #ea580c 180deg 225deg,
+        #2a2018 225deg 270deg,
+        #ffb800 270deg 315deg,
+        #3b2a1e 315deg 360deg
+      );
+      transition: transform 3.8s cubic-bezier(0.17, 0.67, 0.14, 0.99);
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .wheel-center {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #110d0a;
+      border: 3px solid #ffb800;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      z-index: 2;
+    }
+
+    .spin-result-box {
+      background: rgba(255, 184, 0, 0.12);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px;
+      max-width: 380px;
+      margin: 0 auto 14px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffe7c2;
+    }
   </style>
 </head>
 <body>
@@ -821,6 +1163,24 @@
       <span class="open-badge">● Open Now</span>
     </header>
 
+    <!-- Quick Vibe Strip -->
+    <div class="vibe-strip">
+      <span class="vibe-chip">🔥 Garma-Garam Tandoor</span>
+      <span class="vibe-chip">⏱️ 15–20 Min Fresh Prep</span>
+      <span class="vibe-chip">🎮 Partner ke saath Games khelo!</span>
+    </div>
+
+    <!-- Mode Switcher: Menu vs 2-Player Games -->
+    <div class="mode-switcher" role="tablist" aria-label="Switch between Menu and Games">
+      <button type="button" class="mode-btn active" id="tabMenuMode" role="tab" aria-selected="true">
+        🍽️ Menu &amp; Order
+      </button>
+      <button type="button" class="mode-btn" id="tabGamesMode" role="tab" aria-selected="false">
+        🎮 Partner Games <span class="mode-badge">3</span>
+      </button>
+    </div>
+
+    <div id="menuSection">
     <!-- Sticky Search, Veg Filter & Category Tabs -->
     <div class="sticky-controls">
       <div class="search-filter-row">
@@ -857,6 +1217,71 @@
 
     <!-- Menu Container -->
     <main id="menuContainer"></main>
+    </div><!-- /#menuSection -->
+
+    <!-- 2-Player Partner Games Arcade -->
+    <section id="gamesSection" class="games-card hidden" aria-label="Partner Games">
+      <div class="games-header">
+        <h2>🎮 Khana Aane Tak Timepass!</h2>
+        <p>Apne partner ya dost ke saath 1 hi phone par khelo</p>
+      </div>
+
+      <div class="game-tabs" id="gameTabs">
+        <button type="button" class="game-tab active" data-game="ttt">❌⭕ Tic-Tac-Toe</button>
+        <button type="button" class="game-tab" data-game="rps">🪨📄✂️ Stone Paper</button>
+        <button type="button" class="game-tab" data-game="spin">🎡 Dhaba Spin</button>
+      </div>
+
+      <!-- Game 1: Tic-Tac-Toe -->
+      <div id="game-ttt">
+        <div class="scoreboard">
+          <div class="score-box"><span>🔥 Player 1</span><strong id="tttP1Score">0</strong></div>
+          <div class="score-box"><span>🤝 Draw</span><strong id="tttDrawScore">0</strong></div>
+          <div class="score-box"><span>⭐ Player 2</span><strong id="tttP2Score">0</strong></div>
+        </div>
+        <div class="game-status" id="tttStatus">Player 1 (🔥) ki baari!</div>
+        <div class="ttt-board" id="tttBoard"></div>
+        <div class="game-actions">
+          <button type="button" class="btn-game" id="tttResetRound">Next Round</button>
+          <button type="button" class="btn-game-sec" id="tttResetAll">Reset Score</button>
+        </div>
+      </div>
+
+      <!-- Game 2: Stone Paper Scissors (Pass & Play) -->
+      <div id="game-rps" class="hidden">
+        <div class="scoreboard">
+          <div class="score-box"><span>Player 1</span><strong id="rpsP1Score">0</strong></div>
+          <div class="score-box"><span>Tie</span><strong id="rpsTieScore">0</strong></div>
+          <div class="score-box"><span>Player 2</span><strong id="rpsP2Score">0</strong></div>
+        </div>
+        <div class="game-status" id="rpsStatus">Player 1: Apni choice chupke se chuno!</div>
+        <div class="rps-choices" id="rpsChoices">
+          <button type="button" class="rps-btn" data-move="rock"><span>🪨</span>Stone</button>
+          <button type="button" class="rps-btn" data-move="paper"><span>📄</span>Paper</button>
+          <button type="button" class="rps-btn" data-move="scissors"><span>✂️</span>Scissors</button>
+        </div>
+        <div class="rps-reveal hidden" id="rpsReveal"></div>
+        <div class="game-actions">
+          <button type="button" class="btn-game hidden" id="rpsNextBtn">Play Again</button>
+          <button type="button" class="btn-game-sec" id="rpsResetAll">Reset Score</button>
+        </div>
+      </div>
+
+      <!-- Game 3: Dhaba Spin Wheel -->
+      <div id="game-spin" class="hidden">
+        <div class="game-status">Spin dabao — dekhte hain aaj kya challenge milta hai!</div>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer"></div>
+          <div class="wheel" id="spinWheel">
+            <div class="wheel-center">🔥</div>
+          </div>
+        </div>
+        <div class="spin-result-box" id="spinResult">🎡 "SPIN NOW" dabao aur partner ke saath fun karo!</div>
+        <div class="game-actions">
+          <button type="button" class="btn-game" id="spinBtn">🎡 SPIN NOW!</button>
+        </div>
+      </div>
+    </section>
 
     <p class="footer-note">DHABA KA NAAM • Freshly prepared on order • No login needed</p>
   </div>
@@ -1570,10 +1995,226 @@
     }
 
     // ==========================================
+    // MODE SWITCHER & 2-PLAYER GAMES
+    // ==========================================
+    const tabMenuMode = document.getElementById("tabMenuMode");
+    const tabGamesMode = document.getElementById("tabGamesMode");
+    const menuSection = document.getElementById("menuSection");
+    const gamesSection = document.getElementById("gamesSection");
+
+    function switchMode(mode) {
+      const isGames = mode === "games";
+      menuSection.classList.toggle("hidden", isGames);
+      gamesSection.classList.toggle("hidden", !isGames);
+      tabMenuMode.classList.toggle("active", !isGames);
+      tabGamesMode.classList.toggle("active", isGames);
+      tabMenuMode.setAttribute("aria-selected", String(!isGames));
+      tabGamesMode.setAttribute("aria-selected", String(isGames));
+    }
+
+    tabMenuMode.addEventListener("click", () => switchMode("menu"));
+    tabGamesMode.addEventListener("click", () => switchMode("games"));
+
+    document.getElementById("gameTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".game-tab");
+      if (!btn) return;
+      const g = btn.dataset.game;
+      document.querySelectorAll(".game-tab").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+      ["ttt", "rps", "spin"].forEach((id) => {
+        document.getElementById(`game-${id}`).classList.toggle("hidden", id !== g);
+      });
+    });
+
+    // --- Game 1: Tic-Tac-Toe ---
+    const tttState = {
+      board: Array(9).fill(""),
+      turn: "🔥",
+      over: false,
+      winLine: [],
+      scores: { p1: 0, draw: 0, p2: 0 }
+    };
+    const TTT_WINS = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6]
+    ];
+
+    function renderTTT() {
+      const boardEl = document.getElementById("tttBoard");
+      boardEl.innerHTML = tttState.board.map((val, idx) => {
+        const winCls = tttState.winLine.includes(idx) ? " win" : "";
+        return `<button type="button" class="ttt-cell${winCls}" data-idx="${idx}" aria-label="Cell ${idx + 1}">${val}</button>`;
+      }).join("");
+      document.getElementById("tttP1Score").textContent = tttState.scores.p1;
+      document.getElementById("tttDrawScore").textContent = tttState.scores.draw;
+      document.getElementById("tttP2Score").textContent = tttState.scores.p2;
+    }
+
+    document.getElementById("tttBoard").addEventListener("click", (e) => {
+      const cell = e.target.closest(".ttt-cell");
+      if (!cell || tttState.over) return;
+      const idx = Number(cell.dataset.idx);
+      if (tttState.board[idx]) return;
+
+      tttState.board[idx] = tttState.turn;
+      const statusEl = document.getElementById("tttStatus");
+
+      const winCombo = TTT_WINS.find(([a, b, c]) =>
+        tttState.board[a] && tttState.board[a] === tttState.board[b] && tttState.board[a] === tttState.board[c]
+      );
+
+      if (winCombo) {
+        tttState.over = true;
+        tttState.winLine = winCombo;
+        if (tttState.turn === "🔥") {
+          tttState.scores.p1++;
+          statusEl.textContent = "🎉 Player 1 (🔥) Jeet Gaya! Chai treat pakki ☕";
+        } else {
+          tttState.scores.p2++;
+          statusEl.textContent = "🎉 Player 2 (⭐) Jeet Gaya! Lassi treat pakki 🥛";
+        }
+      } else if (tttState.board.every(Boolean)) {
+        tttState.over = true;
+        tttState.scores.draw++;
+        statusEl.textContent = "🤝 Match Draw! Ek aur round khelo!";
+      } else {
+        tttState.turn = tttState.turn === "🔥" ? "⭐" : "🔥";
+        statusEl.textContent = tttState.turn === "🔥" ? "Player 1 (🔥) ki baari!" : "Player 2 (⭐) ki baari!";
+      }
+      renderTTT();
+    });
+
+    document.getElementById("tttResetRound").addEventListener("click", () => {
+      tttState.board = Array(9).fill("");
+      tttState.turn = "🔥";
+      tttState.over = false;
+      tttState.winLine = [];
+      document.getElementById("tttStatus").textContent = "Player 1 (🔥) ki baari!";
+      renderTTT();
+    });
+
+    document.getElementById("tttResetAll").addEventListener("click", () => {
+      tttState.scores = { p1: 0, draw: 0, p2: 0 };
+      document.getElementById("tttResetRound").click();
+    });
+
+    // --- Game 2: Stone Paper Scissors (2-Player Pass & Play) ---
+    const rpsState = {
+      step: 1,
+      p1Move: "",
+      scores: { p1: 0, tie: 0, p2: 0 }
+    };
+    const RPS_ICONS = { rock: "🪨 Stone", paper: "📄 Paper", scissors: "✂️ Scissors" };
+
+    function updateRpsScores() {
+      document.getElementById("rpsP1Score").textContent = rpsState.scores.p1;
+      document.getElementById("rpsTieScore").textContent = rpsState.scores.tie;
+      document.getElementById("rpsP2Score").textContent = rpsState.scores.p2;
+    }
+
+    function resetRpsRound() {
+      rpsState.step = 1;
+      rpsState.p1Move = "";
+      document.getElementById("rpsStatus").textContent = "Player 1: Apni choice chupke se chuno!";
+      document.getElementById("rpsChoices").classList.remove("hidden");
+      document.getElementById("rpsReveal").classList.add("hidden");
+      document.getElementById("rpsNextBtn").classList.add("hidden");
+    }
+
+    document.getElementById("rpsChoices").addEventListener("click", (e) => {
+      const btn = e.target.closest(".rps-btn");
+      if (!btn) return;
+      const move = btn.dataset.move;
+
+      if (rpsState.step === 1) {
+        rpsState.p1Move = move;
+        rpsState.step = 2;
+        document.getElementById("rpsStatus").textContent = "🔒 Saved! Ab phone Player 2 ko do (Pass & Play)";
+        return;
+      }
+
+      if (rpsState.step === 2) {
+        const p1 = rpsState.p1Move;
+        const p2 = move;
+        let winnerMsg = "";
+
+        if (p1 === p2) {
+          rpsState.scores.tie++;
+          winnerMsg = "🤝 Tie ho gaya! Dono ki soch milti hai 😄";
+        } else if (
+          (p1 === "rock" && p2 === "scissors") ||
+          (p1 === "paper" && p2 === "rock") ||
+          (p1 === "scissors" && p2 === "paper")
+        ) {
+          rpsState.scores.p1++;
+          winnerMsg = "🏆 Player 1 Jeet Gaya!";
+        } else {
+          rpsState.scores.p2++;
+          winnerMsg = "🏆 Player 2 Jeet Gaya!";
+        }
+
+        updateRpsScores();
+        document.getElementById("rpsStatus").textContent = winnerMsg;
+        document.getElementById("rpsChoices").classList.add("hidden");
+        const revealEl = document.getElementById("rpsReveal");
+        revealEl.innerHTML = `
+          <div style="font-size:0.95rem;font-weight:800;margin-bottom:6px;">
+            Player 1: ${RPS_ICONS[p1]} &nbsp; vs &nbsp; Player 2: ${RPS_ICONS[p2]}
+          </div>
+          <div style="font-size:0.8rem;color:var(--text-muted);">Bill kaun bharega? Best of 3 khel lo!</div>
+        `;
+        revealEl.classList.remove("hidden");
+        document.getElementById("rpsNextBtn").classList.remove("hidden");
+        rpsState.step = 3;
+      }
+    });
+
+    document.getElementById("rpsNextBtn").addEventListener("click", resetRpsRound);
+    document.getElementById("rpsResetAll").addEventListener("click", () => {
+      rpsState.scores = { p1: 0, tie: 0, p2: 0 };
+      updateRpsScores();
+      resetRpsRound();
+    });
+
+    // --- Game 3: Dhaba Spin Wheel ---
+    const SPIN_PROMPTS = [
+      "☕ Aaj ki Chai / Lassi treat tumhari taraf se!",
+      "❤️ Partner ki 2 acchi baatein abhi bolo!",
+      "🍛 Next dish partner apni marzi se order karega!",
+      "🎬 Ek mast filmy dialogue sunao abhi!",
+      "💸 Aaj ka poora bill tum bharoge (Ya 50-50 deal?) 😄",
+      "📸 Ek cute si selfie lo saath mein!",
+      "🤫 Truth: Apni ek secret habit batao!",
+      "🍰 Dessert / Sweet order karna pakka hai aaj!"
+    ];
+    let currentWheelDeg = 0;
+    let isSpinning = false;
+
+    document.getElementById("spinBtn").addEventListener("click", () => {
+      if (isSpinning) return;
+      isSpinning = true;
+      const wheel = document.getElementById("spinWheel");
+      const resultEl = document.getElementById("spinResult");
+      const extraSpins = 1440 + Math.floor(Math.random() * 360);
+      currentWheelDeg += extraSpins;
+      wheel.style.transform = `rotate(${currentWheelDeg}deg)`;
+      resultEl.textContent = "🎡 Ghoom raha hai... dekhte hain kya aata hai!";
+
+      setTimeout(() => {
+        const normalized = (360 - (currentWheelDeg % 360)) % 360;
+        const idx = Math.floor(normalized / 45) % SPIN_PROMPTS.length;
+        resultEl.textContent = SPIN_PROMPTS[idx];
+        isSpinning = false;
+      }, 3850);
+    });
+
+    // ==========================================
     // INIT
     // ==========================================
     initTableNumber();
     syncUI();
+    renderTTT();
     loadMenuFromGoogleSheet();
   </script>
 </body>
