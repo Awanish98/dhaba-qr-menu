@@ -1445,6 +1445,21 @@
       return rows;
     }
 
+    function inferCategory(name) {
+      if (/naan|roti|paratha|kulcha|bhature/i.test(name)) return "Breads";
+      if (/chai|lassi|chaas|soda|coffee|tea|juice|shake|cola|water/i.test(name)) return "Beverages";
+      if (/tikka|kabab|kebab|chilli|manchurian|pakora|fry|finger|momos|roll/i.test(name)) return "Starters";
+      return "Main Course";
+    }
+
+    function inferVeg(name) {
+      return !/chicken|mutton|egg|fish|keema|prawn|murgh|tangdi|seekh|meat/i.test(name);
+    }
+
+    function toTitleCase(str) {
+      return str.replace(/\b\w/g, (ch) => ch.toUpperCase());
+    }
+
     async function loadMenuFromGoogleSheet() {
       const csvUrl = toGoogleSheetCsvUrl(GOOGLE_SHEET_URL.trim());
       if (!csvUrl) return;
@@ -1454,40 +1469,99 @@
         if (!res.ok) return;
         const csvText = await res.text();
         const rows = parseCsv(csvText);
-        if (rows.length < 2) return;
+        if (rows.length === 0) return;
 
         const headers = rows[0].map((h) => h.toLowerCase());
+        const hasHeaders = headers.includes("name") && headers.includes("price");
         const idx = (key) => headers.indexOf(key);
-        const parsed = [];
 
-        for (let i = 1; i < rows.length; i++) {
+        const sheetItems = [];
+        const hiddenNames = new Set();
+        const startRow = hasHeaders ? 1 : 0;
+
+        for (let i = startRow; i < rows.length; i++) {
           const r = rows[i];
-          const name = r[idx("name")] || "";
-          const rawCat = (r[idx("category")] || "Starters").trim();
-          const matchedCat = CATEGORIES.find((c) => c.id.toLowerCase() === rawCat.toLowerCase());
-          const category = matchedCat ? matchedCat.id : "Starters";
-          const priceStr = String(r[idx("price")] || "").replace(/[^0-9.]/g, "");
+          if (r.length < 2) continue;
+
+          let name = "";
+          let rawCat = "";
+          let priceRaw = "";
+          let vegRaw = "";
+          let desc = "";
+          let availRaw = "yes";
+
+          if (hasHeaders) {
+            name = (r[idx("name")] || "").trim();
+            rawCat = (r[idx("category")] || "").trim();
+            priceRaw = r[idx("price")] || "";
+            vegRaw = (r[idx("veg")] || "").trim();
+            desc = (r[idx("desc")] || "").trim();
+            availRaw = (r[idx("available")] || "yes").trim();
+          } else {
+            const firstColCat = CATEGORIES.find((c) => c.id.toLowerCase() === r[0].toLowerCase());
+            if (firstColCat && r.length >= 3) {
+              rawCat = firstColCat.id;
+              name = (r[1] || "").trim();
+              priceRaw = r[2] || "";
+              vegRaw = (r[3] || "").trim();
+              desc = (r[4] || "").trim();
+              availRaw = (r[5] || "yes").trim();
+            } else {
+              name = (r[0] || "").trim();
+              priceRaw = r[1] || "";
+              rawCat = (r[2] || "").trim();
+              vegRaw = (r[3] || "").trim();
+              desc = (r[4] || "").trim();
+              availRaw = (r[5] || "yes").trim();
+            }
+          }
+
+          if (!name) continue;
+
+          if (["no", "false", "0", "n"].includes(availRaw.toLowerCase())) {
+            hiddenNames.add(name.toLowerCase());
+            continue;
+          }
+
+          const priceStr = String(priceRaw).replace(/[^0-9.]/g, "");
           const price = Number(priceStr);
-          if (!name || !priceStr || Number.isNaN(price) || price <= 0) continue;
+          if (!priceStr || Number.isNaN(price) || price <= 0) continue;
 
-          const availRaw = (r[idx("available")] || "yes").toLowerCase();
-          if (["no", "false", "0", "n"].includes(availRaw)) continue;
+          const matchedCat = CATEGORIES.find((c) => c.id.toLowerCase() === rawCat.toLowerCase());
+          const category = matchedCat ? matchedCat.id : inferCategory(name);
+          const isVeg = vegRaw
+            ? !["no", "false", "0", "non-veg", "nonveg", "n"].includes(vegRaw.toLowerCase())
+            : inferVeg(name);
 
-          const vegRaw = (r[idx("veg")] || "yes").toLowerCase();
-          const isVeg = !["no", "false", "0", "non-veg", "nonveg", "n"].includes(vegRaw);
-
-          parsed.push({
-            id: `gs-${i}`,
+          sheetItems.push({
+            id: `gs-${i + 1}`,
             category,
-            name,
+            name: toTitleCase(name),
             price,
             veg: isVeg,
-            desc: r[idx("desc")] || ""
+            desc: desc || "Freshly prepared dhaba special."
           });
         }
 
-        if (parsed.length > 0) {
-          MENU_ITEMS = parsed;
+        if (hasHeaders && sheetItems.length >= 5) {
+          MENU_ITEMS = sheetItems;
+          syncUI();
+          return;
+        }
+
+        if (sheetItems.length > 0 || hiddenNames.size > 0) {
+          const merged = MENU_ITEMS.filter((item) => !hiddenNames.has(item.name.toLowerCase()));
+          for (const sItem of sheetItems) {
+            const existingIdx = merged.findIndex(
+              (m) => m.name.toLowerCase() === sItem.name.toLowerCase()
+            );
+            if (existingIdx >= 0) {
+              merged[existingIdx] = { ...merged[existingIdx], ...sItem, id: merged[existingIdx].id };
+            } else {
+              merged.push(sItem);
+            }
+          }
+          MENU_ITEMS = merged;
           syncUI();
         }
       } catch (err) {
