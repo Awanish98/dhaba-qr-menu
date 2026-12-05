@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHABA KA NAAM — Printable Table QR Codes</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f3ef;
+      color: #110d0a;
+      padding: 20px;
+    }
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #110d0a;
+      color: #fff8f0;
+      padding: 14px 18px;
+      border-radius: 12px;
+    }
+    .toolbar button {
+      background: linear-gradient(135deg, #ff6b1a, #ffb800);
+      color: #110d0a;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #ffffff;
+      border: 2px solid #ff6b1a;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      break-inside: avoid;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+    .brand {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #ff6b1a;
+      letter-spacing: 0.5px;
+    }
+    .table-badge {
+      display: inline-block;
+      margin: 8px 0 10px;
+      background: #110d0a;
+      color: #ffb800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .card img {
+      width: 170px;
+      height: 170px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .scan-text {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #333;
+    }
+    .url-text {
+      font-size: 0.65rem;
+      color: #777;
+      word-break: break-all;
+      margin-top: 4px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .grid { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <strong>DHABA KA NAAM — QR Print Sheet</strong>
+      <div style="font-size:0.8rem;color:#b8a898;">Scan karke seedha WhatsApp par order karein</div>
+    </div>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <script>
+    const base = "https://awanish98.github.io/dhaba-qr-menu/";
+    const cards = [
+      { label: "TAKEAWAY", img: "qr-codes/takeaway.png", url: base },
+      ...Array.from({ length: 10 }, (_, i) => ({
+        label: `TABLE ${i + 1}`,
+        img: `qr-codes/table-${i + 1}.png`,
+        url: `${base}?table=${i + 1}`
+      }))
+    ];
+    document.getElementById("grid").innerHTML = cards.map((c) => `
+      <div class="card">
+        <div class="brand">DHABA KA NAAM</div>
+        <div class="table-badge">${c.label}</div>
+        <img src="${c.img}" alt="QR Code for ${c.label}" />
+        <div class="scan-text">Scan for Menu &amp; Order</div>
+        <div class="url-text">${c.url}</div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

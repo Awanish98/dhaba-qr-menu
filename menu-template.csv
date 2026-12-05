@@ -1,0 +1,17 @@
+category,name,price,veg,desc,available
+Starters,Paneer Tikka,220,yes,"Tandoor-roasted soft paneer cubes with smoky desi masala.",yes
+Starters,Crispy Chilli Potato,160,yes,"Crunchy potato fingers tossed in spicy honey-chilli glaze.",yes
+Starters,Hara Bhara Kabab,180,yes,"Spinach, green peas & paneer patties served with mint chutney.",yes
+Starters,Tandoori Chicken (Half),280,no,"Juicy chicken marinated overnight in curd and dhaba spices.",yes
+Main Course,Dal Makhani,180,yes,"Slow-cooked black lentils finished with white butter & cream.",yes
+Main Course,Kadai Paneer,240,yes,"Paneer & capsicum cooked in freshly pounded kadai masala.",yes
+Main Course,Dal Tadka,150,yes,"Yellow arhar dal tempered with desi ghee, jeera & red chilli.",yes
+Main Course,Butter Chicken,310,no,"Char-grilled chicken tikka simmered in rich tomato makhani gravy.",yes
+Breads,Butter Naan,50,yes,"Soft tandoori naan brushed generously with melted butter.",yes
+Breads,Tandoori Roti,25,yes,"Crisp whole-wheat roti baked fresh in clay tandoor.",yes
+Breads,Garlic Naan,65,yes,"Fluffy naan topped with roasted garlic & fresh coriander.",yes
+Breads,Laccha Paratha,55,yes,"Flaky multi-layered whole wheat paratha with desi ghee.",yes
+Beverages,Punjabi Sweet Lassi,80,yes,"Thick churned dahi lassi topped with malai & cardamom.",yes
+Beverages,Masala Chaas,50,yes,"Chilled spiced buttermilk with roasted jeera & pudina.",yes
+Beverages,Kulhad Masala Chai,35,yes,"Kadak adrak-elaichi chai served hot in earthy kulhad.",yes
+Beverages,Fresh Lime Soda,60,yes,"Zesty nimbu masala soda — sweet, salted or mix.",yes
