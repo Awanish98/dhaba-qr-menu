@@ -7,14 +7,14 @@
   <title>DHABA KA NAAM — Desi Menu &amp; QR Order</title>
   <style>
     :root {
-      --bg: #110d0a;
-      --bg-elevated: #1b1511;
-      --card: #221a14;
-      --card-hover: #2a2018;
-      --border: rgba(255, 184, 0, 0.14);
-      --border-strong: rgba(255, 122, 26, 0.35);
-      --text: #fff8f0;
-      --text-muted: #b8a898;
+      --bg: #0c0907;
+      --bg-elevated: #17110d;
+      --card: rgba(34, 25, 19, 0.9);
+      --card-hover: rgba(45, 33, 24, 0.96);
+      --border: rgba(255, 184, 0, 0.16);
+      --border-strong: rgba(255, 122, 26, 0.42);
+      --text: #fff9f2;
+      --text-muted: #baa896;
       --accent-orange: #ff6b1a;
       --accent-yellow: #ffb800;
       --accent-grad: linear-gradient(135deg, #ff6b1a 0%, #ffb800 100%);
@@ -22,9 +22,9 @@
       --nonveg: #ef4444;
       --wa-green: #25d366;
       --wa-green-dark: #16a34a;
-      --radius: 16px;
-      --radius-sm: 10px;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
+      --radius-sm: 11px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -42,12 +42,14 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 15% 0%, rgba(255, 107, 26, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 90% 10%, rgba(255, 184, 0, 0.1) 0%, transparent 35%);
+        radial-gradient(ellipse 80% 45% at 20% -5%, rgba(255, 107, 26, 0.2) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 40% at 90% 5%, rgba(255, 184, 0, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(255, 107, 26, 0.08) 0%, transparent 50%);
       color: var(--text);
       line-height: 1.45;
       min-height: 100vh;
       padding-bottom: 110px;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
@@ -88,11 +90,28 @@
 
     /* Hero Header */
     .hero {
-      padding: 18px 0 12px;
+      margin: 14px 0 12px;
+      padding: 16px 16px;
+      background: linear-gradient(145deg, rgba(38, 27, 20, 0.85), rgba(20, 15, 11, 0.92));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-orange), var(--accent-yellow), transparent);
     }
 
     .brand-wrap {
@@ -131,13 +150,31 @@
 
     .open-badge {
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
       color: #86efac;
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .open-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulseDot 1.8s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
     }
 
     /* Sticky Controls: Search + Veg Toggle + Category Tabs */
@@ -357,20 +394,37 @@
 
     /* Item Card */
     .item-card {
-      background: var(--card);
+      background: linear-gradient(145deg, rgba(36, 27, 20, 0.94), rgba(23, 17, 13, 0.96));
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 13px 14px;
+      padding: 14px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .item-card:hover {
       background: var(--card-hover);
-      border-color: rgba(255, 184, 0, 0.28);
+      border-color: rgba(255, 184, 0, 0.38);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 184, 0, 0.12);
+    }
+
+    .popular-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #ffb800;
+      background: rgba(255, 184, 0, 0.14);
+      border: 1px solid rgba(255, 184, 0, 0.32);
+      padding: 1px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
     }
 
     .item-info {
@@ -1160,7 +1214,7 @@
           <p class="brand-sub">Asli Desi Swad • Garma-Garam Tandoor</p>
         </div>
       </div>
-      <span class="open-badge">● Open Now</span>
+      <span class="open-badge">Open Now</span>
     </header>
 
     <!-- Quick Vibe Strip -->
@@ -1621,10 +1675,20 @@
       container.innerHTML = html;
     }
 
+    const POPULAR_NAMES = new Set([
+      "paneer tikka",
+      "dal makhani",
+      "butter chicken",
+      "butter naan",
+      "kulhad masala chai"
+    ]);
+
     function renderItemCard(item) {
       const qty = state.cart[item.id] || 0;
       const dotClass = item.veg ? "diet-dot" : "diet-dot nonveg";
       const dotLabel = item.veg ? "Veg" : "Non-Veg";
+      const isPopular = POPULAR_NAMES.has(item.name.toLowerCase());
+      const popHtml = isPopular ? `<span class="popular-tag">★ Best</span>` : "";
 
       const actionHtml = qty === 0
         ? `<button type="button" class="btn-add" data-add="${item.id}">+ ADD</button>`
@@ -1642,6 +1706,7 @@
             <div class="item-top">
               <span class="${dotClass}" title="${dotLabel}" aria-label="${dotLabel}"></span>
               <h3 class="item-name">${item.name}</h3>
+              ${popHtml}
             </div>
             <p class="item-desc">${item.desc}</p>
             <div class="item-price">₹${item.price}</div>
